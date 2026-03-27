@@ -1,0 +1,35 @@
+
+module sync_dff_tb;
+
+reg clk;
+reg rst;
+reg d_in;
+wire sync_q;
+
+  sync_dff dut(clk,rst,d_in,sync_q);
+
+initial clk = 0;
+always #5 clk = ~clk;   // 10ns clock
+
+initial begin
+
+rst = 0;
+d_in   = 0;
+
+  
+#3 rst = 1;   // reset becomes high BEFORE clock edge
+#10 rst = 0;
+#5  d_in   = 1;
+  
+#20 $finish;
+
+end
+  initial begin
+    $dumpfile("dump.vcd");   // creates waveform file
+    $dumpvars(0, sync_dff_tb);  // dumps all signals
+end
+
+initial
+  $monitor("Time=%0t rst=%b d_in=%b sync_q=%b",$time,rst,d_in,sync_q);
+
+endmodule

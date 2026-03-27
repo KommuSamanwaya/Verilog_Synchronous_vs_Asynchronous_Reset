@@ -1,0 +1,35 @@
+`timescale 1ns/1ps
+
+module async_dff_tb;
+
+reg clk;
+reg rst;
+reg d_in;
+wire async_q;
+
+  async_dff dut(clk,rst,d_in,async_q);
+
+initial clk = 0;
+always #5 clk = ~clk;   // 10ns clock period
+
+initial begin
+
+$dumpfile("dump.vcd");
+$dumpvars(0, async_dff_tb);
+
+rst = 0;
+d_in   = 0;
+
+#12 d_in = 1;      // change data
+
+#3  rst = 1;    // RESET occurs between clock edges
+#2  rst = 0;
+
+#20 $finish;
+
+end
+
+initial
+  $monitor("Time=%0t rst=%b d_in=%b async_q=%b",$time,rst,d_in,async_q);
+
+endmodule

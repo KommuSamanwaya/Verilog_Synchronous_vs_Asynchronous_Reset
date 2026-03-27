@@ -1,0 +1,16 @@
+module async_dff(
+input clk,
+input rst,
+input d,
+output reg q
+);
+
+always @(posedge clk or posedge rst)
+begin
+    if (rst)
+      q <= 1'b1;   // reset immediately sets output independent of clk
+    else
+        q <= d;
+end
+
+endmodule
